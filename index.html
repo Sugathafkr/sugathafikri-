@@ -1,0 +1,355 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Video, 
+  Camera, 
+  Code, 
+  Instagram, 
+  Linkedin, 
+  Mail, 
+  ChevronRight, 
+  Github,
+  Monitor,
+  Film,
+  ExternalLink
+} from "lucide-react";
+import { useState, useEffect } from "react";
+
+const Navigation = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <nav 
+      id="nav-bar"
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        isScrolled ? "bg-black/80 backdrop-blur-md py-4 border-b border-white/10" : "bg-transparent py-8"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-xl tracking-[0.2em] font-light text-white"
+        >
+          FIKRI<span className="font-bold text-[#C5A059]">STUDIO</span>
+        </motion.div>
+        <div className="flex gap-8 text-[11px] uppercase tracking-widest text-white/50 font-medium">
+          {["About", "Services", "Portfolio", "Contact"].map((item) => (
+            <a 
+              key={item} 
+              href={`#${item.toLowerCase()}`}
+              className="hover:text-white border-b border-transparent hover:border-white/30 pb-1 transition-all"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+const Hero = () => {
+  return (
+    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      {/* Background radial glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <span className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-6 block">
+            Digital Creator & Web Architect
+          </span>
+          <h1 className="serif-italic text-6xl md:text-[84px] leading-[0.95] font-light mb-8 tracking-tight text-white">
+            Bridging Systems <br />
+            & <span className="text-[#C5A059]">Cinema.</span>
+          </h1>
+          <p className="max-w-sm mx-auto text-sm text-white/60 font-light leading-relaxed mb-10">
+            Merging technical expertise in Information Systems with cinematic vision to build
+            robust web solutions and high-end visual narratives.
+          </p>
+          <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
+            <motion.a 
+              href="#portfolio"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-white text-black px-10 py-4 font-medium flex items-center gap-2 group transition-all"
+            >
+              View Work
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </motion.a>
+            <motion.a 
+              href="#contact"
+              whileHover={{ opacity: 1, x: 5 }}
+              className="text-white/50 px-8 py-4 font-medium transition-all uppercase text-[10px] tracking-widest"
+            >
+              Get in Touch
+            </motion.a>
+          </div>
+        </motion.div>
+      </div>
+
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
+      >
+        <span className="text-[10px] uppercase tracking-[0.2em] text-white/30">Scroll</span>
+        <div className="w-px h-12 bg-gradient-to-b from-white/20 to-transparent" />
+      </motion.div>
+    </section>
+  );
+};
+
+const About = () => {
+  return (
+    <section id="about" className="py-32 bg-[#050505]">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid md:grid-cols-2 gap-20 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative bg-white/5 rounded-2xl aspect-[4/5] overflow-hidden"
+          >
+            {/* Placeholder for Profile Image */}
+            <div className="absolute inset-0 flex items-center justify-center text-white/10 italic serif text-2xl">
+              Portrait
+            </div>
+            {/* Overlay */}
+            <div className="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none" />
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="serif-italic text-5xl font-light mb-8 text-white leading-tight">Crafting with <br /><span className="text-[#C5A059]">Logic & Lens</span></h2>
+            <p className="text-sm text-white/60 mb-6 leading-relaxed max-w-md">
+              As a graduate in <span className="text-white">Sistem Informasi</span>, I bring a structured approach to every project. My foundation in logic and system design allows me to build applications that are not only visualy stunning but also functionally robust.
+            </p>
+            <p className="text-sm text-white/60 mb-12 leading-relaxed max-w-md">
+              But my passion extends beyond the code. I am a storyteller at heart, using videography and video editing to capture emotions and narratives that static interfaces sometimes cannot.
+            </p>
+            
+            <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-8 mt-8">
+              <div>
+                <span className="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] block mb-2">Education</span>
+                <p className="text-xs font-light text-white/80">B.S. Information Systems</p>
+              </div>
+              <div>
+                <span className="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] block mb-2">Based in</span>
+                <p className="text-xs font-light text-white/80">Jakarta, Indonesia</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Services = () => {
+  const services = [
+    {
+      index: "01 / DA VINCI",
+      title: "Video Editing",
+      description: "Transforming raw footage into cinematic narratives with professional pacing and color.",
+    },
+    {
+      index: "02 / 4K LOG",
+      title: "Videography",
+      description: "Capturing high-quality visual content for brands, events, and personal stories.",
+    },
+    {
+      index: "03 / NEXT.JS",
+      title: "Web Development",
+      description: "Building responsive, logic-driven web applications with modern tech stacks.",
+    }
+  ];
+
+  return (
+    <section id="services" className="py-32 border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20">
+          <div className="max-w-xl">
+            <div className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-4">Core Expertise</div>
+            <h2 className="serif-italic text-6xl font-light text-white leading-[0.95]">Precision in <br />every detail.</h2>
+          </div>
+          <div className="hidden md:block">
+            <span className="serif italic text-white/5 text-[120px] leading-none">Studio</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-0 border-t border-white/10">
+          {services.map((service, index) => (
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="group flex flex-col md:flex-row items-start md:items-end justify-between py-10 border-b border-white/5 hover:bg-white/[0.02] transition-colors px-4"
+            >
+              <div className="max-w-md">
+                <h3 className="text-2xl serif-italic text-white mb-2 group-hover:text-[#C5A059] transition-colors">{service.title}</h3>
+                <p className="text-white/40 text-sm leading-relaxed">{service.description}</p>
+              </div>
+              <span className="text-[10px] font-mono opacity-30 mt-4 md:mt-0 tracking-widest">{service.index}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Portfolio = () => {
+  const [activeTab, setActiveTab] = useState<"video" | "web">("video");
+
+  const projects = {
+    video: [
+      { id: 1, title: "Cinematic Highlight", type: "Travel Video", link: "#" },
+      { id: 2, title: "Commercial Ad", type: "Brand Story", link: "#" },
+      { id: 3, title: "Music Video", type: "Artistic", link: "#" },
+    ],
+    web: [
+      { id: 4, title: "Inventory System", type: "Fullstack App", link: "#" },
+      { id: 5, title: "Creative Dashboard", type: "UI/UX", link: "#" },
+      { id: 6, title: "Studio Site", type: "Landing Page", link: "#" },
+    ]
+  };
+
+  return (
+    <section id="portfolio" className="py-32">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-4">Archive</div>
+            <h2 className="serif-italic text-5xl font-light text-white">Selected Works.</h2>
+          </div>
+          <div className="flex gap-8 border-white/10 pb-2">
+            {(["video", "web"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`uppercase tracking-[0.2em] text-[10px] font-semibold transition-all relative pb-2 ${
+                  activeTab === tab ? "text-white" : "text-white/30"
+                }`}
+              >
+                {tab === "video" ? "Film & Motion" : "Digital & Code"}
+                {activeTab === tab && (
+                  <motion.div 
+                    layoutId="tabUnderline"
+                    className="absolute bottom-0 left-0 right-0 h-px bg-[#C5A059]" 
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <motion.div 
+          layout
+          className="grid md:grid-cols-2 lg:grid-cols-2 gap-8"
+        >
+          <AnimatePresence mode="popLayout">
+            {projects[activeTab].map((project) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="group relative aspect-[16/10] bg-zinc-900 overflow-hidden border border-white/5"
+              >
+                <div className="absolute inset-0 bg-[#C5A059]/5 opacity-0 group-hover:opacity-100 transition-all duration-500" />
+                
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                  <div className="w-10 h-10 rounded-full border border-white/20 text-white flex items-center justify-center scale-90 group-hover:scale-100 transition-transform">
+                    <ExternalLink className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <div className="absolute bottom-8 left-8 z-20">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] mb-2 block font-medium">
+                    {project.type}
+                  </span>
+                  <h4 className="text-2xl serif-italic text-white italic">{project.title}</h4>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+const Contact = () => {
+  return (
+    <section id="contact" className="py-24 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="bg-white/[0.02] border border-white/10 p-12 flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] mb-4">Available for collaboration</div>
+            <div className="text-4xl serif-italic text-white italic">hello@fikristudio.com</div>
+          </div>
+          <div className="flex gap-6">
+            {[Instagram, Linkedin, Github, Mail].map((Icon, i) => (
+              <motion.a
+                key={i}
+                href="#"
+                whileHover={{ backgroundColor: "white", color: "black" }}
+                className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white transition-all cursor-pointer"
+              >
+                <Icon className="w-5 h-5" />
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <footer className="mt-24 border-t border-white/5 py-10 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] uppercase tracking-[0.4em] text-white/30">
+          <div>Located in Jakarta, Indonesia</div>
+          <div>© 2026 Fikristudio Portfolio</div>
+          <div className="hidden md:block">Handcrafted Experience</div>
+        </div>
+      </footer>
+    </section>
+  );
+};
+
+export default function App() {
+  return (
+    <div className="selection:bg-[#C5A059]/30">
+      <Navigation />
+      <Hero />
+      <About />
+      <Services />
+      <Portfolio />
+      <Contact />
+    </div>
+  );
+}
